@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f6b">
+<title>Student Data</title>
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--ink:#1d2b2a;--mute:#5d6b69;--line:#d8dfda;--accent:#1f6f6b;--ai:#fff;--good:#2f7d4f;--bad:#b0432f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151c1b;--card:#1e2827;--ink:#e8efed;--mute:#9aaaa7;--line:#2f3b39;--accent:#58b8b2;--ai:#0d1f1e;--good:#6cc58c;--bad:#e07e6a}}
+:root[data-theme="dark"]{--bg:#151c1b;--card:#1e2827;--ink:#e8efed;--mute:#9aaaa7;--line:#2f3b39;--accent:#58b8b2;--ai:#0d1f1e;--good:#6cc58c;--bad:#e07e6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Roboto,system-ui,sans-serif;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:24px 16px 40px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-weight:700;margin:0 0 6px}
+select,input{font:inherit;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:12px 16px;background:var(--accent);color:var(--ai);font-weight:700;width:100%}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-top:14px}
+.err{color:var(--bad);min-height:1.3em;margin:0 0 10px}
+.hint{color:var(--mute);font-size:.88rem;margin-top:16px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:1.2rem}
+.head h2{margin:0;font-family:Georgia,serif;font-size:1.3rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--good)}
+.pct{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
+.trow{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow input{margin:0;padding:8px;text-align:center}
+.tn{font-weight:700}.tr{color:var(--mute);font-size:.85rem}
+.th{color:var(--mute);font-size:.85rem;text-align:center}
+.tools{display:flex;gap:8px;margin:12px 0}
+.tools button{width:auto;flex:none}
+#tq{margin:0}
+select{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tab{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--ai)}
+.logo{display:block;width:96px;height:96px;margin:0 auto 4px}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:60px 118px}
+.cap{animation:hop 2.4s ease-in-out infinite;transform-origin:60px 40px}
+.tassel{animation:sway 1.2s ease-in-out infinite;transform-origin:92px 40px}
+.eyes{animation:blink 4s infinite;transform-origin:60px 60px}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes hop{0%,60%,100%{transform:translateY(0) rotate(0)}75%{transform:translateY(-7px) rotate(-6deg)}}
+@keyframes sway{50%{transform:rotate(14deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.bob,.cap,.tassel,.eyes{animation:none}}
+#login h1{text-align:center}#login .sub{text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <section id="login">
+    <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Animated student wearing a graduation cap">
+      <g class="bob">
+        <path d="M24 118c0-22 16-36 36-36s36 14 36 36z" fill="var(--accent)"/>
+        <circle cx="60" cy="58" r="22" fill="#f1c9a5"/>
+        <g class="eyes"><circle cx="52" cy="60" r="2.6" fill="#1d2b2a"/><circle cx="68" cy="60" r="2.6" fill="#1d2b2a"/></g>
+        <path d="M52 69q8 7 16 0" stroke="#1d2b2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <g class="cap">
+          <path d="M42 44v-4l18-8 18 8v4q-18 8-36 0z" fill="#1d2b2a"/>
+          <path d="M24 38l36-16 36 16-36 16z" fill="#2b3f3e"/>
+          <g class="tassel"><path d="M92 40v18" stroke="#e0b04a" stroke-width="2.4"/><circle cx="92" cy="61" r="3.6" fill="#e0b04a"/></g>
+        </g>
+      </g>
+    </svg>
+    <h1>Student Data</h1>
+    <p class="sub">Sign in to see your details and attendance.</p>
+    <div class="tabs"><button type="button" class="tab" id="tabS" aria-pressed="true">Student</button><button type="button" class="tab" id="tabT" aria-pressed="false">Teacher login</button></div>
+    <form class="card" id="f">
+      <label for="u">Username</label>
+      <input id="u" name="username" autocomplete="username" autocapitalize="none" required>
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" required>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit">Sign in</button>
+      <button type="button" class="ghost" id="toSignup">New student? Create account</button>
+    </form>
+    <form class="card" id="tf" hidden>
+      <label for="tu">Teacher username</label>
+      <input id="tu" autocomplete="username" autocapitalize="none" required>
+      <label for="tp">Password</label>
+      <input id="tp" type="password" autocomplete="current-password" required>
+      <p class="err" id="terr" role="alert"></p>
+      <button type="submit">Sign in as teacher</button>
+    </form>
+    <form class="card" id="g" hidden>
+      <label for="gr">Your name and roll no</label>
+      <select id="gr" required><option value="">Choose yourself</option></select>
+      <label for="gk">Code from your mentor</label>
+      <input id="gk" autocomplete="off" autocapitalize="characters" placeholder="ABC256" required>
+      <label for="gu">Choose a username</label>
+      <input id="gu" autocomplete="username" autocapitalize="none" minlength="3" required>
+      <label for="gp">Choose a password (6+ characters)</label>
+      <input id="gp" type="password" autocomplete="new-password" minlength="6" required>
+      <label for="gc">Confirm password</label>
+      <input id="gc" type="password" autocomplete="new-password" required>
+      <p class="err" id="gerr" role="alert"></p>
+      <button type="submit">Create account</button>
+      <button type="button" class="ghost" id="toLogin">I already have an account</button>
+    </form>
+    <p class="hint">Get a one-time code from your mentor, create your account once, then sign in with the same username and password each time. Teachers: choose Teacher login above.</p>
+  </section>
+  <section id="view" hidden></section>
+</main>
+<script>
+const RAW=`26EC001 AASHIK H|26EC004 ABHI RAKSHA K R|26EC014 AKSHAYA P|26EC018 ANISA M S|26EC023 ASHOK KUMAR N|26EC025 ASIFA Z|26EC030 BHAVITHRAN R|26EC032 BHUVANESH M|26EC034 CHANDRU S S|26EC036 DARIUS S|26EC037 DEEKSHITH S|26EC038 DEENA DHAYALAN D R|26EC043 DEEPTHIGA K|26EC045 DEVADHARSHAN M|26EC047 DHAANESH J|26EC050 DHANISHAA G M|26EC067 DHIVAKAR G K|26EC072 GIRI RAM KUMAR|26EC076 GOKUL SVS|26EC082 HANISH S|26EC098 INAAYA MOHAMMED|26EC099 INIYAA V|26EC102 JAISOORYA S|26EC106 JEEVAA K S|26EC117 KABILAN S J|26EC118 KABILESH N|26EC123 KARNESH L|26EC125 KARTHIKEYAN S|26EC131 KAVIYA P S|26EC142 KISHOR KUMAR V|26EC141 KISHOR R|26EC153 MAHISHA R|26EC154 MANIKANDAN S|26EC160 MARISAN M|26EC176 MOHANA PRASATH|26EC177 MOHANAPRIYA C|26EC184 MUKESH KANNAN A|26EC185 NAKUL N|26EC203 NITHIN K|26EC204 NITHISH KARTHICK K S|26EC206 NITIN K S|26EC210 PADRINARAYANAN R J|26EC214 PERARASU V|26EC228 PREETIKA S I|26EC250 SABARISH KUMAR R|26EC256 SAIRITHANYAA P K|26EC262 SANGAMITHRA S R|26EC264 SANJAI R V|26EC266 SANJAY R|26EC276 SARAN KUMAR S|26EC282 SASUTHY A|26EC283 SATHANAA R|26EC287 SELVAKUMAR S|26EC302 SHRI RAMA BALAN U|26EC305 SHRIMUGUNDHAN P|26EC307 SHRUTHIKAA J N|26EC319 SOWMITHRA M|26EC322 SRI RAM R S|26EC328 SRIVANTH R S|26EC330 SUBALAKSHMI R|26EC337 SUSI KUMARAN G|26EC340 TEJASHREE R|26EC341 THANUSHIKAA S|26EC346 THARUN V S|26EC347 THEEPAK MP|26EC356 VARUN VIHAS V|26EC367 YASHWANTH S|26EC368 YESWANTH S|26EC370 YUVANSAKTHI M`;
+const students=RAW.split("|").map(s=>{const i=s.indexOf(" ");return{roll:s.slice(0,i),name:s.slice(i+1),dept:"Electronics and Communication Engineering (ECE)",year:"1st Year",present:30,absent:0}});
+const teachers={mentor1:{pw:"123456",name:"Mentor 1"},mentor2:{pw:"123456",name:"Mentor 2"}};
+const KEY="ece_attendance_v1",AKEY="ece_accounts_v1";
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+students.forEach(s=>{const a=saved[s.roll];if(a){s.present=a[0];s.absent=a[1]}});
+function persist(){try{const o={};students.forEach(s=>{if(s.present!==30||s.absent!==0)o[s.roll]=[s.present,s.absent]});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+const $=id=>document.getElementById(id);
+let acc={};
+try{acc=JSON.parse(localStorage.getItem(AKEY)||"{}")}catch(e){}
+async function hash(p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("ece:"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return"b:"+btoa(unescape(encodeURIComponent("ece:"+p)))}}
+function codeOk(roll,c){return c.toUpperCase().replace(/[^A-Z0-9]/g,"")==="ABC"+roll.slice(-3)}
+function saveAcc(){try{localStorage.setItem(AKEY,JSON.stringify(acc));return true}catch(e){return false}}
+students.forEach(s=>$("gr").add(new Option(s.roll+"  "+s.name,s.roll)));
+function mode(m){const v=m===true?"g":m==="t"?"tf":"f";["f","g","tf"].forEach(i=>$(i).hidden=i!==v);$("tabS").setAttribute("aria-pressed",v!=="tf");$("tabT").setAttribute("aria-pressed",v==="tf");["err","gerr","terr"].forEach(i=>$(i).textContent="")}
+$("tabS").onclick=()=>mode(false);
+$("tabT").onclick=()=>mode("t");
+$("tf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=teachers[norm($("tu").value)];
+  if(t&&t.pw===$("tp").value)return teacherView(t);
+  $("terr").textContent="Wrong teacher username or password. Check both and try again.";
+});
+$("toSignup").onclick=()=>mode(true);
+$("toLogin").onclick=()=>mode(false);
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("err").style.color="";
+  const u=norm($("u").value),p=$("p").value;
+  const a=acc[u],s=a&&students.find(x=>x.roll===a.roll);
+  if(s&&a.h===await hash(p))return studentView(s);
+  $("err").textContent=a?"Wrong password. Try again.":"No account with that username. Check it, or create an account.";
+});
+$("g").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const roll=$("gr").value,u=norm($("gu").value),p=$("gp").value,er=$("gerr");
+  if(!roll){er.textContent="Choose your name from the list.";return}
+  if(p!==$("gc").value){er.textContent="Passwords don't match. Type the same password twice.";return}
+  if(!codeOk(roll,$("gk").value)){er.textContent="That code doesn't match this roll no. Check it with your mentor.";return}
+  if(teachers[u]||acc[u]){er.textContent="That username is taken. Choose another.";return}
+  if(Object.values(acc).some(x=>x.roll===roll)){er.textContent="This roll no already has an account. Go back and sign in.";return}
+  acc[u]={roll,h:await hash(p)};
+  if(!saveAcc()){delete acc[u];er.textContent="Couldn't save your account. Turn off private browsing and try again.";return}
+  $("g").reset();mode(false);$("u").value=u;$("p").focus();
+  $("err").style.color="var(--good)";$("err").textContent="Account created. Enter your password to sign in.";
+});
+function swap(html){$("view").innerHTML=html;$("login").hidden=true;$("view").hidden=false}
+function signout(){$("f").reset();$("tf").reset();$("err").style.color="";$("err").textContent="";mode(false);$("view").hidden=true;$("login").hidden=false}
+function studentView(s){
+  const total=s.present+s.absent,pct=total?Math.round(s.present/total*1000)/10:0;
+  swap(`<div class="head"><span class="av">${s.name[0]}</span><div><h2>${s.name}</h2><div style="color:var(--mute)">Roll no. ${s.roll}</div></div></div>
+  <div class="card"><dl><dt>Department</dt><dd>${s.dept}</dd><dt>Year</dt><dd>${s.year}</dd></dl></div>
+  <div class="stats"><div class="stat"><b style="color:var(--good)">${s.present}</b>Days present</div><div class="stat"><b style="color:var(--bad)">${s.absent}</b>Days absent</div></div>
+  <div class="card"><div class="pct"><span>Attendance</span><b style="color:var(--ink)">${pct}%</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="pct"><span>${total} working days</span><span>${pct>=75?"Meets 75% minimum":"Below 75% minimum"}</span></div></div>
+  <button class="ghost" id="out">Sign out</button>`);
+  $("out").onclick=signout;
+}
+function teacherView(t){
+  swap(`<h1>${t.name}</h1><p class="sub">${students.length} students, ECE 1st year. Edit present and absent days; changes save on this device.</p>
+  <input id="tq" type="search" placeholder="Search by name or roll no" aria-label="Search students">
+  <div class="tools"><button class="ghost" id="rs" style="margin:0">Reset all to 30 / 0</button><button class="ghost" id="out" style="margin:0">Sign out</button></div>
+  <div class="card"><div class="trow" style="border:0;padding-top:0"><span></span><span class="th">Present</span><span class="th">Absent</span></div><div id="rows"></div></div>`);
+  const draw=()=>{
+    const q=norm($("tq").value);
+    $("rows").innerHTML=students.filter(s=>!q||norm(s.name).includes(q)||s.roll.toLowerCase().includes(q)).map(s=>`<div class="trow"><div><div class="tn">${s.name}</div><div class="tr">${s.roll}</div></div><input type="number" min="0" inputmode="numeric" data-r="${s.roll}" data-k="present" value="${s.present}" aria-label="Present days for ${s.name}"><input type="number" min="0" inputmode="numeric" data-r="${s.roll}" data-k="absent" value="${s.absent}" aria-label="Absent days for ${s.name}"></div>`).join("")||'<p class="sub">No students match. Clear the search.</p>';
+  };
+  draw();
+  $("tq").oninput=draw;
+  $("rows").addEventListener("change",e=>{
+    const i=e.target,s=students.find(x=>x.roll===i.dataset.r);if(!s)return;
+    s[i.dataset.k]=Math.max(0,parseInt(i.value,10)||0);i.value=s[i.dataset.k];persist();
+  });
+  $("rs").onclick=()=>{if(confirm("Reset every student to 30 present and 0 absent?")){students.forEach(s=>{s.present=30;s.absent=0});persist();draw()}};
+  $("out").onclick=signout;
+}
+</script>
+</body>
+</html>
